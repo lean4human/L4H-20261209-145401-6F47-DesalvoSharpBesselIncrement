@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-145401-6F47-DesalvoSharpBesselIncrement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(k\\) be a nonnegative integer, let \\(\\nu>0\\), and let \\(N\\) have the discrete Bessel law \\(\\operatorname{Bes}(k,2\\sqrt{\\nu})\\). Write \\(p_n=\\mathbb P(N=n)\\), \\(F(m)=\\mathbb P(N\\le m)\\), and \\(G(m)=\\mathbb P(N\\ge m)\\). For each integer \\(j\\ge 1\\) put\n\\[\nH_{k,\\nu}(j)=\\frac{G(j+1)}{\\nu}+\\frac{F(j-1)}{j(j+k)}.\n\\]\nProve that \\(H_{k,\\nu}\\) has maximum \\((1-p_0)/\\nu\\) over \\(j\\ge 1\\). By equation (8) this is the indicator-increment Stein factor \\(\\Lambda_{k,\\nu}\\). Prove also that for each fixed \\(k\\),\n\\[\n\\lim_{\\nu\\to+\\infty}\\nu\\Lambda_{k,\\nu}=1.\n\\]\nThe correction \\(1-p_0=\\mathbb P(N\\ge 1)\\) plays the role of the Poisson correction \\(1-e^{-\\lambda}\\).",
+          "title": "DeSalvo’s Open Problem 8.1 on the sharp Bessel Stein factor",
+          "value": "Evaluating the envelope gives the exact coefficient for the Stein solution increments used in the paper’s Bessel approximation bounds. The mass at zero gives its finite-parameter correction to 1/ν."
+        },
+        "zh": {
+          "statement": "设 \\(k\\) 为非负整数，\\(\\nu>0\\)，且 \\(N\\) 服从离散贝塞尔分布 \\(\\operatorname{Bes}(k,2\\sqrt{\\nu})\\)。记 \\(p_n=\\mathbb P(N=n)\\)、\\(F(m)=\\mathbb P(N\\le m)\\)、\\(G(m)=\\mathbb P(N\\ge m)\\)。对每个整数 \\(j\\ge 1\\)，令\n\\[\nH_{k,\\nu}(j)=\\frac{G(j+1)}{\\nu}+\\frac{F(j-1)}{j(j+k)}.\n\\]\n证明 \\(H_{k,\\nu}\\) 在 \\(j\\ge 1\\) 上的最大值为 \\((1-p_0)/\\nu\\)。由式 (8)，该最大值就是指标函数对应的 Stein 增量因子 \\(\\Lambda_{k,\\nu}\\)。再证明对每个固定的 \\(k\\)，\n\\[\n\\lim_{\\nu\\to+\\infty}\\nu\\Lambda_{k,\\nu}=1.\n\\]\n其中修正项 \\(1-p_0=\\mathbb P(N\\ge 1)\\) 对应于泊松情形中的 \\(1-e^{-\\lambda}\\)。",
+          "title": "DeSalvo 开放问题 8.1：离散贝塞尔分布的尖锐 Stein 因子",
+          "value": "求出包络的最大值，就得到原文贝塞尔逼近误差界中 Stein 解增量的精确系数。零点概率给出了有限参数时对 \\(1/\\nu\\) 的修正。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephen DeSalvo"
+        ],
+        "locator": "arXiv:2611.00263v2, §8, Open Problem 8.1, printed p. 23. See §1, equation (2), printed p. 3, and §2, Theorem 2.5(a), equation (8), and the paragraph after Remark 2.6, printed p. 5.",
+        "path": "README.md",
+        "prior_credit": "DeSalvo identifies the indicator-increment factor with the positive-index envelope supremum in Theorem 2.5(a) and asks for its explicit sharp value and asymptotic in Open Problem 8.1. The cited TrureTuring result proves the exact maximum, its unique index j = 1, and the fixed-order limit.",
+        "revision": "3eaa66dcfcf54895d4b05c52be04730d50b231c3",
+        "sha256": "187928cbb2b53507830c6aebc33c51f6244ddf1c3aed78f9085e5b201691366a"
+      },
+      "state": "preparing",
+      "target_digest": "27ffee66d2f2ea0b99bbaadb8af9ad73e2c9fa876aa48cd7ac8b2c7a812453a1"
+    }
+  }
 }
