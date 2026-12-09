@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order k = 0 is included. The finite-parameter assertion starts at ν > 0, which keeps the factor denominator nonzero.",
+      "clause": "parameter-domain",
+      "conclusion": "At each admissible pair the first conjunct asserts an exact maximum over positive indices. The second conjunct takes the real parameter to +∞ at fixed order.",
+      "definitions": "The README uses a = 2√ν as the scale in Bes(k,a). The Lean parameter ν is the positive real birth rate a²/4.",
+      "dependencies": "Paper equation (2) and Lemma 2.1 supply the law and its domain. Equation (8) identifies ν with a²/4 for the Stein factor.",
+      "hypotheses": "The strict premise 0 < ν is equivalent to a > 0 under a = 2√ν. The natural-number type encodes nonnegative integral order.",
+      "nonvacuity": "For example k = 0 and ν = 1 satisfy the domain, and every such pair admits the index j = 1 in the value set.",
+      "quantifiers": "The maximum is required for every natural order k and every strictly positive real ν. The limit has its own universal quantifier over fixed k.",
+      "scope_and_credit": "DeSalvo poses the positive-index problem in §8.1 on this Bessel family. The TrureTuring claim retains both parameter types and the positivity premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = 0 the weight is 1/k!, including k = 0. This term belongs to the normalizer and supplies the mass p₀ in the correction.",
+      "clause": "normalized-bessel-mass",
+      "conclusion": "The Lean mass divides each real weight by the single infinite sum of these weights, representing p_i from equation (2).",
+      "definitions": "After a = 2√ν, every numerator (a/2)^(2i+k) has the common positive multiplier (a/2)^k. Cancelling it from equation (2) and I_k(a) gives exactly the stated weights.",
+      "dependencies": "Equation (2) supplies the numerator and its Bessel-series normalizer. The fixed Lean source records weight_summable, normalizer_pos and mass_total.",
+      "hypotheses": "The positive parameter and natural order make each factorial denominator positive and the weight at zero strictly positive.",
+      "nonvacuity": "The positive zero-index term and summability ensure that the normalizer on the stated domain is finite and strictly positive.",
+      "quantifiers": "For each admissible k and ν the index i runs over all natural numbers, including zero. The normalizing sum has the same full index set.",
+      "scope_and_credit": "DeSalvo uses the discrete Bessel law and credits Yuan and Kalbfleisch in §9.1. The target and the fixed upstream declaration use the normalized series form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 1 the lower sum contains exactly p₀, the upper sum begins at p₂ and the real death-rate denominator is 1+k.",
+      "clause": "positive-index-envelope",
+      "conclusion": "Both normalized tails enter with positive signs and with the same denominators and endpoint offsets as the bracket in equation (8).",
+      "definitions": "The shifted infinite sum starts with p_(j+1) and represents the inclusive G(j+1). Finset.range j ends at j−1 and represents the inclusive F(j−1).",
+      "dependencies": "Lemma 2.4 specifies the inclusive tails and Theorem 2.5(a) displays the envelope. Upstream tail, lowerMass and death unfold to the same expressions.",
+      "hypotheses": "The positive parameter and index make ν and j(j+k) strictly positive for every natural order k.",
+      "nonvacuity": "Every admissible pair has the j = 1 envelope value, so there is an actual point at the lower end of the positive-index domain.",
+      "quantifiers": "The envelope is evaluated for every positive integer j, represented by j : ℕ subject to 0 < j in the maximum clause.",
+      "scope_and_credit": "The bracket comes from DeSalvo’s equation (8). Its positive-index maximum is the claim asked for in Open Problem 8.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equation (7) defines the values g_A(1) and g_A(2) contributing at j = 1. The identification in equation (8) starts at this increment.",
+      "clause": "indicator-increment-identification",
+      "conclusion": "Evaluating the envelope maximum gives Λ through the source’s identity. The frozen Lean proposition formalizes the envelope side of that identity.",
+      "definitions": "For each A, equation (7) supplies the centered indicator Stein solution. Theorem 2.5(a) identifies the supremum of its absolute increments with the supremum of the bracket encoded by incrementEnvelope.",
+      "dependencies": "Theorem 2.3, equation (7), Theorem 2.5(a), equation (8), and the singleton argument in §10.1 supply the paper correspondence. The fixed upstream claim also includes an event-level bridge.",
+      "hypotheses": "The identification uses the discrete Bessel law with k a nonnegative integer and ν > 0, with increments evaluated at j ≥ 1.",
+      "nonvacuity": "The source’s proof of Theorem 2.5(a) gives a singleton event attaining the local envelope at each positive index, including j = 1.",
+      "quantifiers": "Equation (8) ranges over every event A in the nonnegative integers and every increment index j ≥ 1. Its envelope side quantifies over the same positive indices.",
+      "scope_and_credit": "DeSalvo proves the indicator-to-envelope identity. The imported obligation evaluates that envelope and its limit, and the fixed TrureTuring result supplies those conclusions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximizing witness j = 1 is the first allowed index. The argument applies to every admissible k and real ν, including k = 0.",
+      "clause": "exact-attained-maximum",
+      "conclusion": "The asserted maximum equals (1−p₀)/ν. The fixed solution uses its value at j = 1 for membership and its upper bound at all positive j for dominance.",
+      "definitions": "IsGreatest requires sharpFactor to be a member of the set of positive-index envelope values and to be an upper bound of that same set.",
+      "dependencies": "Open Problem 8.1 requests the explicit correction. The upstream claim and result at lines 359–396 include the required comparison and equality at j = 1.",
+      "hypotheses": "The set uses precisely the natural indices with 0 < j and the outer finite-parameter conjunct uses 0 < ν for every natural k.",
+      "nonvacuity": "Membership is established at the concrete positive index j = 1 for each parameter pair. The upper-bound condition then applies to a populated set.",
+      "quantifiers": "For every admissible k and ν the specified value must be attained by some positive j and dominate the value at every positive j.",
+      "scope_and_credit": "DeSalvo gives the envelope supremum and asks for the explicit correction. The formula and its attainment come from the cited TrureTuring solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The correction uses the zero atom even though zero is outside the increment-index domain. Order k = 0 still has a positive zero atom.",
+      "clause": "zero-mass-correction",
+      "conclusion": "The correction is 1−p₀ multiplying 1/ν, in the role that 1−exp(−λ) plays for the Poisson Stein factor.",
+      "definitions": "The support starts at zero, so the complement of the zero atom is the event N ≥ 1. Lean uses its probability 1 − besselMass k ν 0 as the numerator.",
+      "dependencies": "Paper equation (2) and Lemma 2.1 give the law on the nonnegative integers. The upstream factor definition at line 43 is the same expression.",
+      "hypotheses": "The Bessel mass is normalized on nonnegative integers, and division by ν is used on the positive parameter domain of the maximum.",
+      "nonvacuity": "The normalized law has positive mass at index 1 for each ν > 0, so the probability of the complementary event is strictly positive.",
+      "quantifiers": "The same expression uses the mass at zero for every natural order k and every strictly positive real ν.",
+      "scope_and_credit": "DeSalvo asks for the explicit analogue of the Poisson correction. The frozen statement adopts the zero-mass correction supplied by the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero is included and the limiting direction is +∞. Values at any bounded initial interval of ν do not affect this atTop statement.",
+      "clause": "fixed-order-limit",
+      "conclusion": "The limit of ν times the explicit sharp factor is one. The exact maximum and equation (8) identify that factor with Λ for all positive ν.",
+      "definitions": "The real atTop filter represents ν → +∞ and 𝓝 1 is the neighborhood filter of 1. Multiplication by ν expresses the (1+o(1))/ν scale once the factor is identified.",
+      "dependencies": "The paragraph after Remark 2.6 describes a → ∞ with k fixed, equivalent to ν → +∞. The last conjunct of the upstream claim states the same Tendsto result.",
+      "hypotheses": "The real atTop filter is eventually in the region ν > 0 where the Bessel law and the exact maximum have their probabilistic interpretation.",
+      "nonvacuity": "The real atTop filter contains arbitrarily large positive parameters for every fixed order, and the factor is defined on that entire positive domain.",
+      "quantifiers": "For each k chosen first and held fixed, the real variable ν goes to +∞. The quantifier over k is outside Tendsto.",
+      "scope_and_credit": "DeSalvo reports the fixed-order asymptotic numerically and requests its proof in 8.1. The fixed TrureTuring result supplies the formal limit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a47c03b9d9fdc2ee4b22039eb0b5f0e440c08cbbefb5f9f0b4b18f44496059c4",
+  "repository": "lean4human/L4H-20261209-145401-6F47-DesalvoSharpBesselIncrement",
+  "reviewer_operation": "site-review-0LVhC15pLpe18WKWSoawQk5l-YC2mi94qDASnrT9jaY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "DeSalvo’s Open Problem 8.1 on printed page 23 asks for the observed asymptotic together with an explicit correction. Equation (2) supplies the mass, equations (7) and (8) fix the indicator solution and identify its positive-index factor with the envelope supremum, and the paragraph after Remark 2.6 specifies fixed order. IsGreatest encodes the upper bound and attainment needed for the exact value (1−p₀)/ν, while the independent Tendsto conjunct states the full fixed-order limit. The explicit maximum is the answer cited from TrureTuring. The paper supplies the envelope identity and the formulation of the open question.",
+  "source_digest": "187928cbb2b53507830c6aebc33c51f6244ddf1c3aed78f9085e5b201691366a",
+  "target_id": "proposition"
+}
