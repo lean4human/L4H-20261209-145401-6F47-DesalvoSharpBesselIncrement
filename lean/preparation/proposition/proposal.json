@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(k\\) be a nonnegative integer, let \\(\\nu>0\\), and let \\(N\\) have the discrete Bessel law \\(\\operatorname{Bes}(k,2\\sqrt{\\nu})\\).",
+      "id": "parameter-domain",
+      "lean_fragment": "(∀ (k : ℕ) (ν : ℝ), 0 < ν →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p_n=\\frac{w_n}{\\sum_{i\\ge 0}w_i},\\qquad w_i=\\frac{\\nu^i}{i!(i+k)!}.",
+      "id": "normalized-bessel-mass",
+      "lean_fragment": "private noncomputable def besselWeight (k : ℕ) (ν : ℝ) (i : ℕ) : ℝ :=\n  ν ^ i / ((i.factorial : ℝ) * ((i + k).factorial : ℝ))\n\n/-- The mass function in equation (2), with ν = a²/4. -/\nprivate noncomputable def besselMass (k : ℕ) (ν : ℝ) (i : ℕ) : ℝ :=\n  besselWeight k ν i / ∑' n : ℕ, besselWeight k ν n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer \\(j\\ge 1\\) put\n\\[\nH_{k,\\nu}(j)=\\frac{G(j+1)}{\\nu}+\\frac{F(j-1)}{j(j+k)}.\n\\]",
+      "id": "positive-index-envelope",
+      "lean_fragment": "private noncomputable def incrementEnvelope (k : ℕ) (ν : ℝ) (j : ℕ) : ℝ :=\n  (∑' i : ℕ, besselMass k ν (i + (j + 1))) / ν +\n    (∑ i ∈ Finset.range j, besselMass k ν i) / ((j : ℝ) * ((j : ℝ) + k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equation (8) takes the supremum over arbitrary events \\(A\\subseteq\\mathbb Z_{\\ge 0}\\) and the absolute increments \\(\\lvert g_A(j+1)-g_A(j)\\rvert\\) at positive integer indices \\(j\\), where \\(g_A\\) is the centered Stein solution (7) for \\(\\mathbf 1_A\\).",
+      "id": "indicator-increment-identification",
+      "lean_fragment": "/-- The envelope in equation (8) for a positive index j. -/\nprivate noncomputable def incrementEnvelope (k : ℕ) (ν : ℝ) (j : ℕ) : ℝ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that \\(H_{k,\\nu}\\) has maximum \\((1-p_0)/\\nu\\) over \\(j\\ge 1\\). By equation (8) this is the indicator-increment Stein factor \\(\\Lambda_{k,\\nu}\\).",
+      "id": "exact-attained-maximum",
+      "lean_fragment": "IsGreatest {x : ℝ | ∃ j : ℕ, 0 < j ∧ x = incrementEnvelope k ν j} (sharpFactor k ν))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The correction \\(1-p_0=\\mathbb P(N\\ge 1)\\) plays the role of the Poisson correction \\(1-e^{-\\lambda}\\).",
+      "id": "zero-mass-correction",
+      "lean_fragment": "private noncomputable def sharpFactor (k : ℕ) (ν : ℝ) : ℝ :=\n  (1 - besselMass k ν 0) / ν",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove also that for each fixed \\(k\\),\n\\[\n\\lim_{\\nu\\to+\\infty}\\nu\\Lambda_{k,\\nu}=1.\n\\]",
+      "id": "fixed-order-limit",
+      "lean_fragment": "∀ k : ℕ, Tendsto (fun ν : ℝ => ν * sharpFactor k ν) atTop (𝓝 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3eaa66dcfcf54895d4b05c52be04730d50b231c3",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states that (1−p₀)/ν is the attained maximum of the positive-index envelope for every natural order and positive parameter. It also states that ν times this factor tends to one for each fixed order.",
+      "credit": "Stephen DeSalvo proved the envelope identity in Theorem 2.5(a) and posed Open Problem 8.1. The exact maximum, attainment at j = 1 and fixed-order limit are supported by the fixed TrureTuring declaration D5.Analytic.Bessel.SharpSteinIncrement.result.",
+      "motivation": "The Bessel approximation estimates use the indicator-increment Stein factor Λ. Evaluating the envelope in equation (8) gives its exact finite-parameter coefficient and its fixed-order leading constant.",
+      "statement": "Let \\(k\\) be a nonnegative integer, let \\(\\nu>0\\), and let \\(N\\) have the discrete Bessel law \\(\\operatorname{Bes}(k,2\\sqrt{\\nu})\\). Write \\(p_n=\\mathbb P(N=n)\\), \\(F(m)=\\mathbb P(N\\le m)\\), and \\(G(m)=\\mathbb P(N\\ge m)\\). For each integer \\(j\\ge 1\\) put\n\\[\nH_{k,\\nu}(j)=\\frac{G(j+1)}{\\nu}+\\frac{F(j-1)}{j(j+k)}.\n\\]\nProve that \\(H_{k,\\nu}\\) has maximum \\((1-p_0)/\\nu\\) over \\(j\\ge 1\\). By equation (8) this is the indicator-increment Stein factor \\(\\Lambda_{k,\\nu}\\). Prove also that for each fixed \\(k\\),\n\\[\n\\lim_{\\nu\\to+\\infty}\\nu\\Lambda_{k,\\nu}=1.\n\\]\nThe correction \\(1-p_0=\\mathbb P(N\\ge 1)\\) plays the role of the Poisson correction \\(1-e^{-\\lambda}\\).",
+      "title": "DeSalvo’s Open Problem 8.1 on the sharp Bessel Stein factor"
+    },
+    "zh": {
+      "contribution": "冻结目标要求对每个非负整数阶数和正实参数证明正整数指标包络的最大值为 (1−p₀)/ν，且该值可以达到。对每个固定阶数，它还要求证明 ν 乘以该因子趋于 1。",
+      "credit": "Stephen DeSalvo 在定理 2.5(a) 中证明包络恒等式，并在开放问题 8.1 中提出求值及渐近问题。精确最大值、j = 1 处的达到性及固定阶极限由固定的 TrureTuring 声明 D5.Analytic.Bessel.SharpSteinIncrement.result 给出。",
+      "motivation": "原文的贝塞尔逼近误差界使用指标函数的 Stein 增量因子 Λ。求出式 (8) 中包络的最大值，就能确定有限参数时的精确系数及固定阶数时的渐近常数。",
+      "statement": "设 \\(k\\) 为非负整数，\\(\\nu>0\\)，且 \\(N\\) 服从离散贝塞尔分布 \\(\\operatorname{Bes}(k,2\\sqrt{\\nu})\\)。记 \\(p_n=\\mathbb P(N=n)\\)、\\(F(m)=\\mathbb P(N\\le m)\\)、\\(G(m)=\\mathbb P(N\\ge m)\\)。对每个整数 \\(j\\ge 1\\)，令\n\\[\nH_{k,\\nu}(j)=\\frac{G(j+1)}{\\nu}+\\frac{F(j-1)}{j(j+k)}.\n\\]\n证明 \\(H_{k,\\nu}\\) 在 \\(j\\ge 1\\) 上的最大值为 \\((1-p_0)/\\nu\\)。由式 (8)，该最大值就是指标函数对应的 Stein 增量因子 \\(\\Lambda_{k,\\nu}\\)。再证明对每个固定的 \\(k\\)，\n\\[\n\\lim_{\\nu\\to+\\infty}\\nu\\Lambda_{k,\\nu}=1.\n\\]\n其中修正项 \\(1-p_0=\\mathbb P(N\\ge 1)\\) 对应于泊松情形中的 \\(1-e^{-\\lambda}\\)。",
+      "title": "DeSalvo 开放问题 8.1：离散贝塞尔分布的尖锐 Stein 因子"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-145401-6F47-DesalvoSharpBesselIncrement",
+  "review_scope": {
+    "boundary_cases": "Order k = 0 and the first positive increment j = 1 are included. At j = 1 the lower tail is p₀ and the upper tail starts at p₂. The real atTop filter eventually satisfies ν > 0.",
+    "correspondence": {
+      "conclusion": "The value (1−p₀)/ν belongs to the positive-index envelope value set and is an upper bound for that set. The factor multiplied by ν tends to one for each fixed k.",
+      "correspondence": "Theorem 2.5(a) equates the indicator-increment supremum with the positive-index envelope supremum. The frozen maximum therefore supplies an explicit value for Λ, and the Tendsto conjunct supplies the scaled limit.",
+      "definitions": "Equation (2) gives the Bessel mass with a = 2√ν. Cancelling its common scale multiplier yields besselMass, and summing at indices ≥ j+1 or ≤ j−1 yields the two inclusive tails in incrementEnvelope.",
+      "hypotheses": "The finite-parameter maximum holds for every k in ℕ and real ν > 0. Only positive integral increment indices enter the value set. In the limit, k is fixed and ν tends to +∞ along the real line.",
+      "reviewer": "site-review-0LVhC15pLpe18WKWSoawQk5l-YC2mi94qDASnrT9jaY",
+      "scope": "This target evaluates the Bessel indicator-increment envelope of 8.1 and proves its fixed-order limit. The exact expression instantiates the correction requested by DeSalvo. Its proof is credited to the cited TrureTuring contributors.",
+      "source_statement": "Open Problem 8.1 on printed page 23 asks to prove the observed (1+o(1))/ν and determine the explicit analogue of the Poisson correction for the envelope in equation (8). The paragraph after Remark 2.6 specifies fixed order."
+    },
+    "dependencies": "The source correspondence uses equation (2), equation (7), Theorem 2.5(a) and the discussion after Remark 2.6. The proof candidate cites the fixed TrureTuring result, whose definitions for weight, mass, tails, death rate and factor agree with the frozen target by unfolding.",
+    "domains": "The order k, mass index i and increment index j are natural numbers. The scale variable ν is real, with ν > 0 for evaluation, and the envelope values and limit are real.",
+    "nonvacuity": "The mass normalizer is finite and positive on the stated domain. The positive-index envelope set contains the value at j = 1, where the cited theorem attains the proposed maximum.",
+    "preparer": "site-publication-3eaa66dcfcf54895d4b05c52be04730d50b231c3",
+    "reviewer": "site-review-0LVhC15pLpe18WKWSoawQk5l-YC2mi94qDASnrT9jaY",
+    "source_sha256": "187928cbb2b53507830c6aebc33c51f6244ddf1c3aed78f9085e5b201691366a",
+    "target_digest": "27ffee66d2f2ea0b99bbaadb8af9ad73e2c9fa876aa48cd7ac8b2c7a812453a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephen DeSalvo"
+    ],
+    "locator": "arXiv:2611.00263v2, §8, Open Problem 8.1, printed p. 23. See §1, equation (2), printed p. 3, and §2, Theorem 2.5(a), equation (8), and the paragraph after Remark 2.6, printed p. 5.",
+    "path": "README.md",
+    "prior_credit": "DeSalvo identifies the indicator-increment factor with the positive-index envelope supremum in Theorem 2.5(a) and asks for its explicit sharp value and asymptotic in Open Problem 8.1. The cited TrureTuring result proves the exact maximum, its unique index j = 1, and the fixed-order limit.",
+    "revision": "3eaa66dcfcf54895d4b05c52be04730d50b231c3",
+    "sha256": "187928cbb2b53507830c6aebc33c51f6244ddf1c3aed78f9085e5b201691366a"
+  },
+  "source_digest": "187928cbb2b53507830c6aebc33c51f6244ddf1c3aed78f9085e5b201691366a",
+  "sources": {
+    "README.md": {
+      "sha256": "187928cbb2b53507830c6aebc33c51f6244ddf1c3aed78f9085e5b201691366a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped BigOperators Topology\n\nprivate noncomputable def besselWeight (k : ℕ) (ν : ℝ) (i : ℕ) : ℝ :=\n  ν ^ i / ((i.factorial : ℝ) * ((i + k).factorial : ℝ))\n\n/-- The mass function in equation (2), with ν = a²/4. -/\nprivate noncomputable def besselMass (k : ℕ) (ν : ℝ) (i : ℕ) : ℝ :=\n  besselWeight k ν i / ∑' n : ℕ, besselWeight k ν n\n\n/-- The envelope in equation (8) for a positive index j. -/\nprivate noncomputable def incrementEnvelope (k : ℕ) (ν : ℝ) (j : ℕ) : ℝ :=\n  (∑' i : ℕ, besselMass k ν (i + (j + 1))) / ν +\n    (∑ i ∈ Finset.range j, besselMass k ν i) / ((j : ℝ) * ((j : ℝ) + k))\n\nprivate noncomputable def sharpFactor (k : ℕ) (ν : ℝ) : ℝ :=\n  (1 - besselMass k ν 0) / ν\n\n/-- DeSalvo, Open Problem 8.1: the exact maximum and its fixed-order asymptotic. -/\ndef wishpool_target_prop : Prop :=\n  (∀ (k : ℕ) (ν : ℝ), 0 < ν →\n    IsGreatest {x : ℝ | ∃ j : ℕ, 0 < j ∧ x = incrementEnvelope k ν j} (sharpFactor k ν)) ∧\n  ∀ k : ℕ, Tendsto (fun ν : ℝ => ν * sharpFactor k ν) atTop (𝓝 1)\n",
+    "state": "preparing",
+    "target_digest": "27ffee66d2f2ea0b99bbaadb8af9ad73e2c9fa876aa48cd7ac8b2c7a812453a1"
+  },
+  "target_id": "proposition"
+}
