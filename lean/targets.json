@@ -24,6 +24,30 @@
           "value": "求出包络的最大值，就得到原文贝塞尔逼近误差界中 Stein 解增量的精确系数。零点概率给出了有限参数时对 \\(1/\\nu\\) 的修正。"
         }
       },
+      "review": {
+        "boundary_cases": "Order k = 0 and the first positive increment j = 1 are included. At j = 1 the lower tail is p₀ and the upper tail starts at p₂. The real atTop filter eventually satisfies ν > 0.",
+        "correspondence": {
+          "conclusion": "The value (1−p₀)/ν belongs to the positive-index envelope value set and is an upper bound for that set. The factor multiplied by ν tends to one for each fixed k.",
+          "correspondence": "Theorem 2.5(a) equates the indicator-increment supremum with the positive-index envelope supremum. The frozen maximum therefore supplies an explicit value for Λ, and the Tendsto conjunct supplies the scaled limit.",
+          "definitions": "Equation (2) gives the Bessel mass with a = 2√ν. Cancelling its common scale multiplier yields besselMass, and summing at indices ≥ j+1 or ≤ j−1 yields the two inclusive tails in incrementEnvelope.",
+          "hypotheses": "The finite-parameter maximum holds for every k in ℕ and real ν > 0. Only positive integral increment indices enter the value set. In the limit, k is fixed and ν tends to +∞ along the real line.",
+          "reviewer": "site-review-0LVhC15pLpe18WKWSoawQk5l-YC2mi94qDASnrT9jaY",
+          "scope": "This target evaluates the Bessel indicator-increment envelope of 8.1 and proves its fixed-order limit. The exact expression instantiates the correction requested by DeSalvo. Its proof is credited to the cited TrureTuring contributors.",
+          "source_statement": "Open Problem 8.1 on printed page 23 asks to prove the observed (1+o(1))/ν and determine the explicit analogue of the Poisson correction for the envelope in equation (8). The paragraph after Remark 2.6 specifies fixed order."
+        },
+        "dependencies": "The source correspondence uses equation (2), equation (7), Theorem 2.5(a) and the discussion after Remark 2.6. The proof candidate cites the fixed TrureTuring result, whose definitions for weight, mass, tails, death rate and factor agree with the frozen target by unfolding.",
+        "domains": "The order k, mass index i and increment index j are natural numbers. The scale variable ν is real, with ν > 0 for evaluation, and the envelope values and limit are real.",
+        "evidence": {
+          "audit_sha256": "63a70f634dc16668f5c74bcb70e7f34c10f93e52616012a6fcb3f7b490a67f05",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a47c03b9d9fdc2ee4b22039eb0b5f0e440c08cbbefb5f9f0b4b18f44496059c4"
+        },
+        "nonvacuity": "The mass normalizer is finite and positive on the stated domain. The positive-index envelope set contains the value at j = 1, where the cited theorem attains the proposed maximum.",
+        "preparer": "site-publication-3eaa66dcfcf54895d4b05c52be04730d50b231c3",
+        "reviewer": "site-review-0LVhC15pLpe18WKWSoawQk5l-YC2mi94qDASnrT9jaY",
+        "source_sha256": "187928cbb2b53507830c6aebc33c51f6244ddf1c3aed78f9085e5b201691366a",
+        "target_digest": "27ffee66d2f2ea0b99bbaadb8af9ad73e2c9fa876aa48cd7ac8b2c7a812453a1"
+      },
       "source": {
         "authors": [
           "Stephen DeSalvo"
@@ -34,7 +58,7 @@
         "revision": "3eaa66dcfcf54895d4b05c52be04730d50b231c3",
         "sha256": "187928cbb2b53507830c6aebc33c51f6244ddf1c3aed78f9085e5b201691366a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "27ffee66d2f2ea0b99bbaadb8af9ad73e2c9fa876aa48cd7ac8b2c7a812453a1"
     }
   }
