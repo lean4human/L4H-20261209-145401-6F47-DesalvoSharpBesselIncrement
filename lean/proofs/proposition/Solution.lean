@@ -11,6 +11,6 @@ theorem wishpool_solution : wishpool_target_prop := by
   have atIndex := (settled.1 k ν hν).1
   constructor
   · refine ⟨1, by decide, ?_⟩
-    exact (atIndex 1 (by decide)).2.2.mpr rfl
+    exact ((atIndex 1 (by decide)).2.2.mpr rfl).symm
   · rintro _ ⟨j, hj, rfl⟩
     exact (atIndex j hj).2.1
